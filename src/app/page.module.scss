@@ -1,0 +1,24 @@
+@use "../styles/mixins" as *;
+
+.main {
+  @include inner;
+  padding-top: 120px;
+  padding-bottom: 120px;
+  text-align: center;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--color-primary);
+
+  @include mobile {
+    font-size: 32px;
+  }
+}
+
+.desc {
+  margin-top: 16px;
+  font-size: 18px;
+  color: var(--color-text-sub);
+}

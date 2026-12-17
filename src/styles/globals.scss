@@ -1,0 +1,35 @@
+@use "reset";
+@use "mixins" as *;
+
+:root {
+  // 색상 (임시값: 기존 사이트 색상이나 로고 자료를 받으면 교체)
+  --color-primary: #1b2f4b;
+  --color-accent: #b4975a;
+  --color-text: #222;
+  --color-text-sub: #666;
+  --color-line: #e5e5e5;
+  --color-bg: #fff;
+  --color-bg-gray: #f7f7f7;
+
+  // 레이아웃
+  --inner-width: 1200px;
+  --inner-padding: 20px;
+  --header-height: 90px;
+
+  @include mobile {
+    --inner-padding: 16px;
+    --header-height: 60px;
+  }
+}
+
+body {
+  font-family:
+    var(--font-pretendard),
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
