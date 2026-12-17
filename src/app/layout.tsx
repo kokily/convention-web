@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { SITE } from "./config/site";
+import { Cormorant_Garamond } from "next/font/google";
+import { SITE } from "@/config/site";
 import "@/styles/globals.scss";
+import Header from "@/components/layout/Header/Header";
+import Footer from "@/components/layout/Footer/Footer";
 
 const pretendard = localFont({
   src: "./fonts/PretendardVariable.woff2",
   variable: "--font-pretendard",
   weight: "45 920",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -40,8 +50,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={pretendard.variable}>
-      <body>{children}</body>
+    <html lang="ko" className={`${pretendard.variable} ${cormorant.variable}`}>
+      <body>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

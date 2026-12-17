@@ -2,27 +2,36 @@
 @use "mixins" as *;
 
 :root {
-  // 색상 (임시값: 기존 사이트 색상이나 로고 자료를 받으면 교체)
-  --color-primary: #1b2f4b;
-  --color-accent: #b4975a;
-  --color-text: #222;
-  --color-text-sub: #666;
-  --color-line: #e5e5e5;
+  // 색상
+  --color-primary: #222; // 로고, 제목
+  --color-accent: #b89c6e; // 샴페인 골드 포인트
+  --color-text: #333;
+  --color-text-sub: #777;
+  --color-line: #e8e8e8;
   --color-bg: #fff;
-  --color-bg-gray: #f7f7f7;
+  --color-bg-gray: #f2f2f2;
+
+  // 폰트
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
 
   // 레이아웃
   --inner-width: 1200px;
   --inner-padding: 20px;
-  --header-height: 90px;
+  --header-top: 96px; // 헤더 윗줄 (로고 줄)
+  --header-nav: 60px; // 헤더 아랫줄 (메뉴 줄)
+
+  @include tablet {
+    --header-top: 64px;
+  }
 
   @include mobile {
     --inner-padding: 16px;
-    --header-height: 60px;
   }
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   font-family:
     var(--font-pretendard),
     -apple-system,
@@ -32,4 +41,8 @@ body {
     sans-serif;
   color: var(--color-text);
   background: var(--color-bg);
+}
+
+main {
+  flex: 1; // 내용이 짧아도 푸터가 화면 맨 아래에 붙도록
 }
