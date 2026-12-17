@@ -1,0 +1,140 @@
+@use "../../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  height: calc(100svh - var(--header-top) - var(--header-nav));
+  min-height: 560px;
+  max-height: 900px;
+  overflow: hidden;
+  background: var(--color-bg-gray);
+
+  @include tablet {
+    height: 70svh;
+    min-height: 420px;
+  }
+}
+
+// 슬라이드
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.2s ease,
+    visibility 1.2s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.35),
+      rgba(0, 0, 0, 0) 60%
+    );
+  }
+}
+
+.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+// Image Zoom out
+.image {
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 6s ease-out;
+}
+
+.active .image {
+  transform: scale(1);
+}
+
+// Image Caption
+.caption {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  @include inner;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-bottom: 200px;
+  text-align: right;
+  color: #fff;
+
+  @include tablet {
+    align-items: center;
+    padding-bottom: 130px;
+    text-align: center;
+  }
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 6vw, 80px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.1;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s 0.4s,
+    transform 0.8s 0.4s;
+}
+
+.desc {
+  margin-top: 16px;
+  font-size: 17px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s 0.6s,
+    transform 0.8s 0.6s;
+
+  @include mobile {
+    font-size: 14px;
+  }
+}
+
+.active .title,
+.active .desc {
+  opacity: 1;
+  transform: none;
+}
+
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 160px;
+  z-index: 1;
+  @include inner;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+
+  @include tablet {
+    justify-content: center;
+    bottom: 100px;
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+
+.dotActive {
+  width: 24px;
+  background: #fff;
+}

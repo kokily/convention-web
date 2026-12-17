@@ -1,5 +1,6 @@
+import HeroSlider from "@/components/main/HeroSlider/HeroSlider";
+import Intro from "@/components/main/Intro/Intro";
 import type { Metadata } from "next";
-import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -7,9 +8,10 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className={styles.main}>
-      <h1 className={styles.title}>국방컨벤션</h1>
-      <p className={styles.desc}>새 홈페이지 준비 중입니다.</p>
+    <main>
+      <h1 className="sr-only">국방컨벤션 - 서울 용산구 웨딩홀·연회장</h1>
+      <HeroSlider />
+      <Intro />
     </main>
   );
 }
