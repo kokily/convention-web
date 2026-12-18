@@ -1,0 +1,25 @@
+@use "../../../styles/mixins" as *;
+
+.wrap {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg-gray);
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 40px;
+
+  @include mobile {
+    padding: 20px 16px;
+  }
+}
+
+.loading {
+  color: var(--color-text-sub);
+}

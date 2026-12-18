@@ -1,0 +1,69 @@
+@use "../../../styles/mixins" as *;
+
+.side {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 220px;
+  padding: 28px 0;
+  color: #ccc;
+  background: var(--color-primary);
+
+  @include mobile {
+    width: 100%;
+    padding: 16px 0;
+  }
+}
+
+.logo {
+  display: block;
+  padding: 0 24px 24px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+
+  span {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-accent);
+    letter-spacing: 0.08em;
+  }
+}
+
+.nav a {
+  display: block;
+  padding: 12px 24px;
+  font-size: 15px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding: 24px 24px 0;
+  font-size: 13px;
+
+  button {
+    padding: 0;
+    font-size: 13px;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  a:hover,
+  button:hover {
+    color: #fff;
+  }
+}

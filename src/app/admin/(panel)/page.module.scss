@@ -1,0 +1,17 @@
+.title {
+  margin-bottom: 24px;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.welcome {
+  padding: 24px;
+  font-size: 16px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+
+  strong {
+    color: var(--color-accent);
+  }
+}
