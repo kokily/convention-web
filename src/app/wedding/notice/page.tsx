@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
-import { KakaoIcon, PhoneIcon } from "@/components/icons";
 import Section from "@/components/sub/Section/Section";
 import SubHeader from "@/components/sub/SubHeader/SubHeader";
-import { SITE } from "@/config/site";
+import ContactBox from "@/components/sub/ContactBox/ContactBox";
 import { ESSENTIALS } from "@/config/wedding";
 import content from "@/styles/content.module.scss";
 import styles from "./page.module.scss";
@@ -67,27 +66,10 @@ export default function WeddingNoticePage() {
             </table>
           </div>
 
-          <div className={styles.contact}>
-            <p className={styles.contactText}>
-              <strong>금액 문의</strong>
-              예약 상담 시 자세히 안내해 드립니다.
-            </p>
-            <div className={styles.contactLinks}>
-              <a href={`tel:${SITE.tel}`} className={styles.contactBtn}>
-                <PhoneIcon />
-                {SITE.tel}
-              </a>
-              <a
-                href={SITE.kakao}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${styles.contactBtn} ${styles.kakao}`}
-              >
-                <KakaoIcon />
-                카카오톡 상담
-              </a>
-            </div>
-          </div>
+          <ContactBox
+            title="금액 문의"
+            text="예약 상담 시 자세히 안내해 드립니다."
+          />
         </Section>
       </div>
     </main>

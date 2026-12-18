@@ -1,0 +1,74 @@
+@use "../../../styles/mixins" as *;
+
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 40px;
+  padding: 28px 32px;
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-accent);
+
+  @include tablet {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 20px;
+  }
+}
+
+.text {
+  font-size: 15px;
+  color: var(--color-text-sub);
+
+  strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+}
+
+.links {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border: 1px solid transparent;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  @include tablet {
+    flex: 1;
+  }
+}
+
+.outline {
+  color: var(--color-primary);
+  background: transparent;
+  border-color: var(--color-primary);
+}
+
+.kakao {
+  color: #191919;
+  background: #fee500;
+}

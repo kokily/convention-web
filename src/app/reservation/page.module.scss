@@ -1,0 +1,60 @@
+@use "../../styles/mixins" as *;
+
+.inner {
+  @include inner;
+  padding-bottom: 120px;
+
+  @include mobile {
+    padding-bottom: 80px;
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step {
+  padding: 32px 28px;
+  background: var(--color-bg-gray);
+}
+
+.num {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.title {
+  display: block;
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.desc {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+}
+
+.more {
+  display: inline-block;
+  margin-top: 24px;
+  padding-bottom: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-accent);
+  border-bottom: 1px solid currentColor;
+}
