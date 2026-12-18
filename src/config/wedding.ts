@@ -1,43 +1,42 @@
-import type { Note } from "./types";
+import type { Membership, Note } from "./types";
+import { SITE } from "./site";
 
 /* ───── 이용대상 ───── */
-type MemberItem = { text: string; sub?: string[] };
 
-export const MEMBERSHIP: { grade: string; en: string; items: MemberItem[] }[] =
-  [
-    {
-      grade: "회원",
-      en: "Member",
-      items: [
-        { text: "현역 및 배우자의 가족 (직계 존·비속)" },
-        { text: "군무원의 가족 (직계 존·비속)" },
-      ],
-    },
-    {
-      grade: "준회원",
-      en: "Associate",
-      items: [
-        {
-          text: "본인 기준 (4촌 이내 친척)",
-          sub: [
-            "현역 및 배우자",
-            "예비역 (10년 이상 복무 후 전역한 군인)",
-            "군 관련 국가유공자",
-            "10년 이상 근무 후 퇴직한 군무원",
-          ],
-        },
-        { text: "군에 종사하고 있는 공무·파견직 근로자" },
-        { text: "공무원 및 무관 후보생" },
-        { text: "국방부 산하기관 및 연구소 직원" },
-        { text: "지역주민 (용산 구민 직계 존·비속)" },
-      ],
-    },
-    {
-      grade: "일반회원",
-      en: "General",
-      items: [{ text: "회원 및 준회원이 아닌 분" }],
-    },
-  ];
+export const MEMBERSHIP: Membership[] = [
+  {
+    grade: "회원",
+    en: "Member",
+    items: [
+      { text: "현역 및 배우자의 가족 (직계 존·비속)" },
+      { text: "군무원의 가족 (직계 존·비속)" },
+    ],
+  },
+  {
+    grade: "준회원",
+    en: "Associate",
+    items: [
+      {
+        text: "본인 기준 (4촌 이내 친척)",
+        sub: [
+          "현역 및 배우자",
+          "예비역 (10년 이상 복무 후 전역한 군인)",
+          "군 관련 국가유공자",
+          "10년 이상 근무 후 퇴직한 군무원",
+        ],
+      },
+      { text: "군에 종사하고 있는 공무·파견직 근로자" },
+      { text: "공무원 및 무관 후보생" },
+      { text: "국방부 산하기관 및 연구소 직원" },
+      { text: "지역주민 (용산 구민 직계 존·비속)" },
+    ],
+  },
+  {
+    grade: "일반회원",
+    en: "General",
+    items: [{ text: "회원 및 준회원이 아닌 분" }],
+  },
+];
 
 /* ───── 웨딩시간 ───── */
 export const WEDDING_TIMES = [
@@ -96,7 +95,7 @@ export const DOCUMENTS = [
 
 export const DEPOSIT = {
   amount: "90만원",
-  account: "하나은행 105-910025-90004",
+  account: SITE.bankAccount,
   warning:
     "예약일로부터 1주일 이내에 전자계약서 작성 및 계약금(예약금) 입금이 되지 않으면 예약이 취소됩니다.",
 };

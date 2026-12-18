@@ -3,6 +3,7 @@ import Image from "next/image";
 import Notes from "@/components/sub/Notes/Notes";
 import Section from "@/components/sub/Section/Section";
 import SubHeader from "@/components/sub/SubHeader/SubHeader";
+import MemberCards from "@/components/sub/MemberCards/MemberCards";
 import {
   DEPOSIT,
   DOCUMENTS,
@@ -32,28 +33,7 @@ export default function WeddingPage() {
 
       <div className={styles.inner}>
         <Section title="이용대상">
-          <ul className={styles.members}>
-            {MEMBERSHIP.map((member) => (
-              <li key={member.grade} className={styles.member}>
-                <p className={styles.memberEn}>{member.en}</p>
-                <h3 className={styles.memberTitle}>{member.grade}</h3>
-                <ul className={styles.memberList}>
-                  {member.items.map((item) => (
-                    <li key={item.text}>
-                      {item.text}
-                      {item.sub && (
-                        <ul className={styles.memberSub}>
-                          {item.sub.map((sub) => (
-                            <li key={sub}>{sub}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+          <MemberCards members={MEMBERSHIP} />
         </Section>
 
         <Section title="웨딩시간">

@@ -27,6 +27,10 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
           />
         ))}
 
+        {images[current].caption && (
+          <p className={styles.caption}>{images[current].caption}</p>
+        )}
+
         {total > 1 && (
           <>
             <button

@@ -85,6 +85,18 @@
   border-radius: 999px;
 }
 
+.caption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+}
+
 /* ───── 썸네일 ───── */
 .thumbs {
   display: grid;

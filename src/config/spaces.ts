@@ -50,3 +50,35 @@ export const WEDDING_SPACES: Space[] = [
     images: photos("/images/wedding/reception", 2, "피로연장"),
   },
 ];
+
+export const BANQUET_SPACES: Space[] = [
+  {
+    slug: "small",
+    title: "소연회장",
+    en: "Small Banquet Room",
+    name: "2층 · 3층 소연회장",
+    images: [
+      {
+        src: "/images/banquet/small-1.jpg",
+        alt: "가네트룸",
+        caption: "가네트룸",
+      },
+      { src: "/images/banquet/small-2.jpg", alt: "루비룸", caption: "루비룸" },
+      { src: "/images/banquet/small-3.jpg", alt: "진주룸", caption: "진주룸" },
+      {
+        src: "/images/banquet/small-4.jpg",
+        alt: "토파즈룸",
+        caption: "토파즈룸",
+      },
+      { src: "/images/banquet/small-5.jpg", alt: "매화", caption: "매화" },
+    ],
+  },
+  {
+    slug: "large",
+    title: "대연회장",
+    en: "Grand Banquet Hall",
+    name: "2층 태극홀 · 3층 충무홀 · 화랑홀",
+    facilities: "조명, 유무선 마이크, 음향장비, 빔프로젝터, 대형 스크린",
+    images: photos("/images/banquet/large", 6, "대연회장"),
+  },
+];

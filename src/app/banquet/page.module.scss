@@ -1,0 +1,96 @@
+@use "../../styles/mixins" as *;
+
+.inner {
+  @include inner;
+  padding-bottom: 120px;
+
+  @include mobile {
+    padding-bottom: 80px;
+  }
+}
+
+// 세로로 합쳐진 그룹 칸 (층, 구분)
+.group {
+  background: var(--color-bg-gray);
+}
+
+.price {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ───── 코스 메뉴 카드 ───── */
+.courses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.course {
+  padding: 32px;
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-accent);
+
+  @include mobile {
+    padding: 24px 20px;
+  }
+}
+
+.courseName {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-primary);
+}
+
+.prices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  text-align: center;
+  background: var(--color-bg-gray);
+
+  div {
+    padding: 12px 4px;
+  }
+
+  div + div {
+    border-left: 1px solid var(--color-line);
+  }
+
+  dt {
+    font-size: 13px;
+    color: var(--color-text-sub);
+  }
+
+  dd {
+    margin-top: 2px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+}
+
+.dishes {
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 2;
+  text-align: center;
+
+  // 요리 사이의 짧은 구분선
+  li + li::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 1px;
+    margin: 0 auto;
+    background: var(--color-line);
+  }
+}
