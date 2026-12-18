@@ -32,3 +32,36 @@ model WeddingSlot {
   @@id([date, time])
   @@map("wedding_slots")
 }
+
+enum BoardType {
+  EVENT
+  TIP
+}
+
+model Post {
+  id          Int          @id @default(autoincrement())
+  board       BoardType
+  title       String       @db.VarChar(200)
+  contentHtml String       @map("content_html")
+  contentText String       @default("") @map("content_text") // 검색·요약용 순수 텍스트
+  views       Int          @default(0)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  attachments Attachment[]
+
+  @@index([board, id])
+  @@map("posts")
+}
+
+model Attachment {
+  id        Int      @id @default(autoincrement())
+  postId    Int      @map("post_id")
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  fileName  String   @map("file_name") @db.VarChar(255)
+  fileKey   String   @map("file_key") @db.VarChar(255) // 저장소(S3·로컬) 안의 경로
+  size      Int
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([postId])
+  @@map("attachments")
+}

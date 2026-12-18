@@ -1,0 +1,54 @@
+@use "../../../styles/mixins" as *;
+
+.search {
+  display: flex;
+  gap: 6px;
+
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.select,
+.input,
+.button {
+  height: 40px;
+  font-size: 14px;
+  border: 1px solid var(--color-line);
+}
+
+.select {
+  padding: 0 8px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.input {
+  width: 220px;
+  padding: 0 12px;
+  outline: none;
+
+  &:focus {
+    border-color: var(--color-accent);
+  }
+
+  @include mobile {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+.button {
+  padding: 0 18px;
+  color: #fff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
