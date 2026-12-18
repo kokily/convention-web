@@ -1,0 +1,235 @@
+@use "../../../styles/mixins" as *;
+
+$sun: #d0473a;
+$sat: #3a6fd0;
+
+.head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 28px;
+
+  @include mobile {
+    gap: 12px;
+    justify-content: flex-start;
+  }
+}
+
+.month {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--color-primary);
+  letter-spacing: 0.04em;
+
+  @include mobile {
+    font-size: 30px;
+  }
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 26px;
+  color: var(--color-text-sub);
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+
+.today {
+  position: absolute;
+  right: 0;
+  padding: 6px 18px;
+  font-size: 14px;
+  color: var(--color-text);
+  border: 1px solid var(--color-line);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+
+/* 달력 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 2px solid var(--color-primary);
+
+  @include mobile {
+    display: none;
+
+    &.always {
+      display: grid;
+    }
+  }
+}
+
+.week {
+  padding: 12px 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.empty,
+.day {
+  min-height: 140px;
+  border-bottom: 1px solid var(--color-line);
+
+  &:not(:nth-child(7n)) {
+    border-right: 1px solid var(--color-line);
+  }
+
+  @include tablet {
+    min-height: 110px;
+  }
+
+  @include mobile {
+    min-height: 64px;
+  }
+}
+
+.empty {
+  background: #fafafa;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 10px;
+  text-align: left;
+  background: var(--color-bg);
+
+  @include mobile {
+    padding: 6px 4px;
+  }
+}
+
+.button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #faf7f2;
+  }
+}
+
+.isToday {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+
+  .date {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+}
+
+.past {
+  opacity: 0.4;
+}
+
+.date {
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.sun {
+  color: $sun;
+}
+
+.sat {
+  color: $sat;
+}
+
+/* 회차 */
+.slots {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+
+  span {
+    font-weight: 600;
+  }
+
+  @include tablet {
+    font-size: 12px;
+  }
+}
+
+.available {
+  color: var(--color-available);
+}
+
+.booked {
+  color: var(--color-booked);
+}
+
+/* 모바일 목록 (보기용) */
+.list {
+  display: none;
+  border-top: 2px solid var(--color-primary);
+
+  @include mobile {
+    display: block;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--color-line);
+
+  .slots {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 14px;
+  }
+}
+
+.rowDate {
+  flex-shrink: 0;
+  width: 64px;
+  font-weight: 600;
+  color: var(--color-primary);
+
+  span {
+    margin-left: 2px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-text-sub);
+  }
+}
+
+.none {
+  padding: 48px 0;
+  font-size: 15px;
+  color: var(--color-text-sub);
+  text-align: center;
+}

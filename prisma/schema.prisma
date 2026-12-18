@@ -17,3 +17,18 @@ model Admin {
 
   @@map("admins")
 }
+
+enum SlotStatus {
+  AVAILABLE
+  BOOKED
+}
+
+model WeddingSlot {
+  date      String     @db.VarChar(10) // "YYYY-MM-DD"
+  time      String     @db.VarChar(5) // "11:30"
+  status    SlotStatus
+  updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@id([date, time])
+  @@map("wedding_slots")
+}

@@ -1,0 +1,20 @@
+@use "../../../../styles/mixins" as *;
+
+.inner {
+  @include inner;
+  padding-bottom: 120px;
+
+  @include mobile {
+    padding-bottom: 80px;
+  }
+}
+
+.loading {
+  padding: 120px 0;
+  color: var(--color-text-sub);
+  text-align: center;
+}
+
+.notes {
+  margin: 32px 0 64px;
+}

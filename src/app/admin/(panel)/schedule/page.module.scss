@@ -1,0 +1,28 @@
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.preview {
+  font-size: 14px;
+  color: var(--color-text-sub);
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.help {
+  margin-bottom: 32px;
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
