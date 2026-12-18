@@ -1,0 +1,262 @@
+@use "../../../styles/mixins" as *;
+
+.inner {
+  @include inner;
+  padding-bottom: 120px;
+
+  @include mobile {
+    padding-bottom: 80px;
+  }
+}
+
+/* ───── 약도 + 기본 정보 ───── */
+.map img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px;
+  background: var(--color-bg-gray);
+
+  @include tablet {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 20px;
+  }
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  div {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  dt {
+    flex-shrink: 0;
+    width: 72px;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  dd {
+    font-size: 16px;
+  }
+}
+
+.mapLinks {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.mapBtn {
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    color: #fff;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  @include tablet {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+/* ───── 섹션 공통 ───── */
+.section {
+  margin-top: 100px;
+
+  @include mobile {
+    margin-top: 64px;
+  }
+}
+
+.heading {
+  padding-bottom: 16px;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+
+  @include mobile {
+    font-size: 22px;
+  }
+}
+
+/* ───── 교통안내 ───── */
+.row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--color-line);
+
+  dt {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 0;
+  }
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.6;
+  }
+}
+
+.badge {
+  flex-shrink: 0;
+  min-width: 52px;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+  border-radius: 999px;
+}
+
+// 노선 색상 (서울 지하철, 버스 공식 색상)
+.line4 {
+  background: #00a5de;
+}
+.line6 {
+  background: #cd7c2f;
+}
+.blue {
+  background: #0068b7;
+}
+.green {
+  background: #53b332;
+}
+.red {
+  background: #e60012;
+}
+.sky {
+  background: #7d9ec0;
+}
+
+.from {
+  flex-shrink: 0;
+  min-width: 100px;
+  font-weight: 600;
+}
+
+.notice {
+  margin-top: 24px;
+  padding: 20px 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+  background: var(--color-bg-gray);
+  border-left: 3px solid var(--color-accent);
+}
+
+/* ───── 표 ───── */
+.tableWrap {
+  overflow-x: auto; // 모바일에서 표가 넘치면 가로 스크롤
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  font-size: 15px;
+  text-align: center;
+
+  th,
+  td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  thead th {
+    font-weight: 600;
+    background: var(--color-bg-gray);
+  }
+
+  tbody th {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+}
+
+.hours {
+  min-width: 0;
+  text-align: left;
+
+  th {
+    width: 30%;
+    background: var(--color-bg-gray);
+
+    @include mobile {
+      width: 38%;
+    }
+  }
+}
+
+/* ───── 안내 목록 ───── */
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+
+  li {
+    position: relative;
+    padding-left: 14px;
+
+    // 골드 점 불릿
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.75em;
+      left: 0;
+      width: 4px;
+      height: 4px;
+      background: var(--color-accent);
+      border-radius: 50%;
+    }
+  }
+
+  strong {
+    color: var(--color-primary);
+  }
+}

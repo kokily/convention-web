@@ -1,0 +1,120 @@
+@use "../../../styles/mixins" as *;
+
+/* ───── 배너 ───── */
+.visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  background: var(--color-bg-gray);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  @include tablet {
+    height: 180px;
+  }
+}
+
+.image {
+  object-fit: cover;
+}
+
+.slogan {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--inner-padding);
+}
+
+.en {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+
+  @include mobile {
+    font-size: 18px;
+  }
+}
+
+.title {
+  margin-top: 4px;
+  font-size: 40px;
+  font-weight: 600;
+
+  @include mobile {
+    font-size: 28px;
+  }
+}
+
+/* ───── 탭 메뉴 ───── */
+.tabs {
+  margin-bottom: 80px;
+  border-bottom: 1px solid var(--color-line);
+
+  @include mobile {
+    margin-bottom: 48px;
+  }
+}
+
+.tabList {
+  @include inner;
+  display: flex;
+  justify-content: center;
+
+  // 탭이 많은 섹션(웨딩 6개)은 모바일에서 가로 스크롤
+  @include mobile {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+.tab {
+  position: relative;
+  display: block;
+  padding: 20px 28px;
+  font-size: 16px;
+  white-space: nowrap;
+  color: var(--color-text-sub);
+  transition: color 0.2s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent);
+    transform: translateX(-50%);
+    transition: width 0.3s;
+  }
+
+  &:hover {
+    color: var(--color-primary);
+  }
+
+  @include mobile {
+    padding: 16px;
+    font-size: 15px;
+  }
+}
+
+.tabActive {
+  font-weight: 600;
+  color: var(--color-primary);
+
+  &::after {
+    width: 100%;
+  }
+}
