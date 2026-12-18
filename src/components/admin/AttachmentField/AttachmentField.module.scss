@@ -1,0 +1,70 @@
+.field {
+  padding: 16px;
+  font-size: 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.add {
+  padding: 8px 16px;
+  background: #fafafa;
+  border: 1px solid var(--color-line);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--color-accent);
+  }
+}
+
+.help {
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.error {
+  margin-top: 8px;
+  color: #c0392b;
+}
+
+.list {
+  margin-top: 12px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  button {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: #c0392b;
+    cursor: pointer;
+  }
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size {
+  flex-shrink: 0;
+  color: var(--color-text-sub);
+}

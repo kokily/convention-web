@@ -36,3 +36,7 @@ export const SEARCH_FIELDS = [
 ] as const;
 
 export type SearchField = (typeof SEARCH_FIELDS)[number]["value"];
+
+export function isBoardKey(value: string): value is BoardKey {
+  return Object.hasOwn(BOARDS, value);
+}

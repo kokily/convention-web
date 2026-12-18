@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ViewCounter from "@/components/board/ViewCounter/ViewCounter";
 import { BOARDS, type BoardKey } from "@/config/board";
-import { formatDate } from "@/lib/board/format";
+import { formatDate, formatSize } from "@/lib/board/format";
 import { listQuery, parseId, type ListParams } from "@/lib/board/params";
 import { getAdjacent, getPost } from "@/lib/board/query";
 import styles from "./PostView.module.scss";
@@ -37,6 +37,19 @@ export default async function PostView({ board, id, params }: Props) {
           <dd>{post.views.toLocaleString()}</dd>
         </dl>
       </header>
+
+      {post.attachments.length > 0 && (
+        <ul className={styles.files} aria-label="첨부파일">
+          {post.attachments.map((file) => (
+            <li key={file.id}>
+              <a href={`/api/files/${file.id}`} download>
+                {file.fileName}
+              </a>
+              <span>{formatSize(file.size)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div
         className={styles.content}

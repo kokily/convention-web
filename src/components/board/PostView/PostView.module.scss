@@ -33,6 +33,41 @@
   }
 }
 
+/* 첨부파일 */
+.files {
+  padding: 14px 8px;
+  font-size: 14px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--color-line);
+
+  li {
+    display: flex;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  a {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &::before {
+      content: "📎 ";
+    }
+
+    &:hover {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+  }
+
+  span {
+    flex-shrink: 0;
+    color: var(--color-text-sub);
+  }
+}
+
 /* 본문 (관리자가 에디터로 쓴 HTML) */
 .content {
   min-height: 200px;

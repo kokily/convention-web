@@ -1,0 +1,66 @@
+.trigger {
+  font-size: 14px;
+  color: #c0392b;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  background: var(--color-bg);
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+
+  button {
+    flex: 1;
+    height: 44px;
+    font-size: 15px;
+    border: 1px solid var(--color-line);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+
+  .danger {
+    color: #fff;
+    background: #c0392b;
+    border-color: #c0392b;
+  }
+}

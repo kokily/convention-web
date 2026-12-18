@@ -65,3 +65,15 @@ model Attachment {
   @@index([postId])
   @@map("attachments")
 }
+
+model LostItem {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100) // 습득물
+  place     String   @db.VarChar(100) // 습득장소
+  foundDate String   @map("found_date") @db.VarChar(10) // 습득일자 "YYYY-MM-DD"
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([foundDate])
+  @@map("lost_items")
+}

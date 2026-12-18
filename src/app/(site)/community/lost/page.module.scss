@@ -1,0 +1,35 @@
+@use "../../../../styles/mixins" as *;
+
+.inner {
+  @include inner;
+  padding-bottom: 120px;
+
+  @include mobile {
+    padding-bottom: 80px;
+  }
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 24px 0;
+  padding: 20px 24px;
+  font-size: 15px;
+  background: var(--color-bg-gray);
+  border-left: 3px solid var(--color-accent);
+
+  div {
+    display: flex;
+    gap: 12px;
+  }
+
+  dt {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  dd {
+    color: var(--color-text);
+  }
+}

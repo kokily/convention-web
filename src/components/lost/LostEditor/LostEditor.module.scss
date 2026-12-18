@@ -1,0 +1,109 @@
+@use "../../../styles/mixins" as *;
+
+.add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 16px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.fields {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr 160px;
+  gap: 8px;
+
+  input {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    outline: none;
+
+    &:focus {
+      border-color: var(--color-accent);
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.primary {
+  padding: 0 28px;
+  height: 40px;
+  font-size: 15px;
+  color: #fff;
+  background: var(--color-primary);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.error {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #c0392b;
+}
+
+.table {
+  width: 100%;
+  font-size: 14px;
+  background: var(--color-bg);
+  border-top: 2px solid var(--color-primary);
+
+  th,
+  td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  th {
+    font-weight: 600;
+    background: #fafafa;
+  }
+}
+
+.date {
+  width: 150px;
+}
+
+.manage {
+  width: 120px;
+  white-space: nowrap;
+}
+
+.editing td {
+  background: #faf8f4;
+}
+
+.link {
+  margin-right: 12px;
+  font-size: 14px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.empty {
+  padding: 64px 0 !important;
+  color: var(--color-text-sub);
+}

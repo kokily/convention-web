@@ -42,3 +42,6 @@ next-env.d.ts
 
 # prisma generated client
 /src/generated/prisma
+
+# 개발용 업로드 파일
+/uploads
