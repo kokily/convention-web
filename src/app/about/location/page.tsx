@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Notes from "@/components/sub/Notes/Notes";
+import Section from "@/components/sub/Section/Section";
 import SubHeader from "@/components/sub/SubHeader/SubHeader";
 import { SITE } from "@/config/site";
 import {
@@ -13,8 +15,8 @@ import {
   PARKING_NOTES,
   SUBWAY,
   VISITOR_NOTICE,
-  type Note,
 } from "@/config/location";
+import content from "@/styles/content.module.scss";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
@@ -23,18 +25,6 @@ export const metadata: Metadata = {
     "국방컨벤션 오시는길 - 서울시 용산구 이태원로 22. 지하철 4·6호선 삼각지역, 버스, 자가용 이용 안내와 주차요금, 운영시간을 확인하세요.",
   alternates: { canonical: "/about/location" },
 };
-
-function Notes({ items }: { items: Note[] }) {
-  return (
-    <ul className={styles.notes}>
-      {items.map((note) => (
-        <li key={note.text}>
-          {note.highlight ? <strong>{note.text}</strong> : note.text}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function LocationPage() {
   return (
@@ -81,9 +71,7 @@ export default function LocationPage() {
           </div>
         </section>
 
-        {/* 교통안내 */}
-        <section className={styles.section}>
-          <h2 className={styles.heading}>교통안내</h2>
+        <Section title="교통안내">
           <dl>
             <div className={styles.row}>
               <dt>지하철</dt>
@@ -139,14 +127,12 @@ export default function LocationPage() {
               </dd>
             </div>
           </dl>
-          <p className={styles.notice}>{VISITOR_NOTICE}</p>
-        </section>
+          <p className={content.notice}>{VISITOR_NOTICE}</p>
+        </Section>
 
-        {/* 주차요금 */}
-        <section className={styles.section}>
-          <h2 className={styles.heading}>주차요금</h2>
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
+        <Section title="주차요금">
+          <div className={content.tableWrap}>
+            <table className={`${content.table} ${content.wide}`}>
               <caption className="sr-only">주차요금 안내</caption>
               <thead>
                 <tr>
@@ -181,13 +167,11 @@ export default function LocationPage() {
             </table>
           </div>
           <Notes items={PARKING_NOTES} />
-        </section>
+        </Section>
 
-        {/* 운영시간 */}
-        <section className={styles.section}>
-          <h2 className={styles.heading}>운영시간</h2>
-          <div className={styles.tableWrap}>
-            <table className={`${styles.table} ${styles.hours}`}>
+        <Section title="운영시간">
+          <div className={content.tableWrap}>
+            <table className={`${content.table} ${content.side}`}>
               <caption className="sr-only">운영시간 안내</caption>
               <tbody>
                 {HOURS.map((item) => (
@@ -200,7 +184,7 @@ export default function LocationPage() {
             </table>
           </div>
           <Notes items={HOURS_NOTES} />
-        </section>
+        </Section>
       </div>
     </main>
   );

@@ -1,0 +1,58 @@
+@use "mixins" as *;
+
+/* ───── 표 ───── */
+.tableWrap {
+  overflow-x: auto; // 넓은 표는 모바일에서 가로 스크롤
+}
+
+.table {
+  width: 100%;
+  font-size: 15px;
+  text-align: center;
+
+  th,
+  td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  thead th {
+    font-weight: 600;
+    background: var(--color-bg-gray);
+  }
+
+  tbody th {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+}
+
+// 열이 많은 표: 모바일에서 찌그러지지 않도록 최소 폭
+.wide {
+  min-width: 560px;
+}
+
+// 왼쪽 열이 제목인 표 (운영시간, 증빙서류 등)
+.side {
+  text-align: left;
+
+  tbody th {
+    width: 30%;
+    background: var(--color-bg-gray);
+
+    @include mobile {
+      width: 38%;
+    }
+  }
+}
+
+/* ───── 강조 안내 박스 ───── */
+.notice {
+  margin-top: 24px;
+  padding: 20px 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+  background: var(--color-bg-gray);
+  border-left: 3px solid var(--color-accent);
+}

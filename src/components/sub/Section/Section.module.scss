@@ -1,0 +1,23 @@
+@use "../../../styles/mixins" as *;
+
+// 첫 번째 섹션은 위 여백 없이, 그 다음 섹션부터 간격
+.section:not(:first-child) {
+  margin-top: 100px;
+
+  @include mobile {
+    margin-top: 64px;
+  }
+}
+
+.heading {
+  margin-bottom: 8px;
+  padding-bottom: 16px;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+
+  @include mobile {
+    font-size: 22px;
+  }
+}

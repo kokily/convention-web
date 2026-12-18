@@ -1,5 +1,6 @@
+import type { Note } from "./types";
+
 export type BadgeColor = "line4" | "line6" | "blue" | "green" | "red" | "sky";
-export type Note = { text: string; highlight?: boolean };
 
 export const LOCATION_TEL = "02-748-0707 / 02-748-0709";
 
