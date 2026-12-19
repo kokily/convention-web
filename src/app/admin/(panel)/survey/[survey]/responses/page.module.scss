@@ -1,0 +1,65 @@
+@use "../../../../../../styles/mixins" as *;
+
+.count {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--color-text-sub);
+
+  strong {
+    color: var(--color-accent);
+  }
+}
+
+.table {
+  width: 100%;
+  font-size: 14px;
+  background: var(--color-bg);
+  border-top: 2px solid var(--color-primary);
+
+  th,
+  td {
+    padding: 14px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  th {
+    font-weight: 600;
+    background: #fafafa;
+  }
+}
+
+.num {
+  width: 70px;
+}
+
+.date {
+  width: 150px;
+}
+
+.manage {
+  width: 70px;
+}
+
+.summary {
+  text-align: left !important;
+
+  a:hover {
+    color: var(--color-accent);
+  }
+}
+
+.empty {
+  padding: 64px 0 !important;
+  color: var(--color-text-sub);
+}
+
+@include mobile {
+  .num {
+    display: none;
+  }
+
+  .date {
+    width: 100px;
+  }
+}

@@ -1,0 +1,39 @@
+@use "../../../styles/mixins" as *;
+
+.list {
+  background: var(--color-bg);
+  border-top: 2px solid var(--color-primary);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  border-bottom: 1px solid var(--color-line);
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.question {
+  padding: 16px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #fafafa;
+}
+
+.num {
+  color: var(--color-accent);
+}
+
+.answer,
+.none {
+  padding: 16px 20px;
+  font-size: 15px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.none {
+  color: #bbb;
+}

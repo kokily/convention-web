@@ -265,3 +265,11 @@ export function questionNumbers(questions: Question[]) {
   }
   return numbers;
 }
+
+/** 관리자 응답 목록 한 페이지 개수 */
+export const SURVEY_PAGE_SIZE = 20;
+
+/** 주소의 [survey] 값이 설문 종류인지 */
+export function isSurveyKey(value: string): value is SurveyKey {
+  return Object.hasOwn(SURVEYS, value);
+}

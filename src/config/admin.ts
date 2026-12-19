@@ -10,4 +10,6 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { label: "웨딩Tip", href: "/admin/board/wedding-tip" },
   { label: "웨딩Tip", href: "/admin/board/wedding-tip" },
   { label: "유실물", href: "/admin/lost" },
+  { label: "설문조사(웨딩)", href: "/admin/survey/wedding" },
+  { label: "설문조사(연회)", href: "/admin/survey/banquet" },
 ];

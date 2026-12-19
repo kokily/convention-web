@@ -6,7 +6,11 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrismaClient() {
-  const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
+  const adapter = new PrismaPg({
+    connectionString: process.env.DATABASE_URL!,
+    // DB 접속 시간대를 UTC로 고정 (KST로 두면 시간을 9시간 잘못 읽음)
+    options: "-c timezone=UTC",
+  });
   return new PrismaClient({ adapter });
 }
 

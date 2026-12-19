@@ -1,0 +1,28 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.date {
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+.bottom {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.list {
+  display: inline-block;
+  padding: 12px 48px;
+  font-size: 15px;
+  color: #fff;
+  background: var(--color-primary);
+
+  &:hover {
+    background: var(--color-accent);
+  }
+}
