@@ -1,0 +1,201 @@
+@use "../../../styles/mixins" as *;
+
+.intro {
+  margin-bottom: 40px;
+  padding: 32px;
+  text-align: center;
+  background: var(--color-bg-gray);
+  border-top: 2px solid var(--color-primary);
+
+  @include mobile {
+    padding: 24px 16px;
+  }
+}
+
+.introTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-primary);
+
+  @include mobile {
+    font-size: 17px;
+  }
+}
+
+.privacy {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+.question {
+  margin: 0;
+  padding: 28px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.title {
+  display: block;
+  margin-bottom: 16px;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.num {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--color-accent);
+}
+
+.required {
+  color: #c0392b;
+}
+
+.hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-sub);
+}
+
+.input,
+.textarea,
+.etc {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid var(--color-line);
+  outline: none;
+
+  &:focus {
+    border-color: var(--color-accent);
+  }
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rating {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+
+  .choice {
+    justify-content: center;
+    padding: 14px 4px;
+    text-align: center;
+  }
+
+  @include mobile {
+    .choice {
+      font-size: 13px;
+    }
+  }
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 1px solid var(--color-line);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  input {
+    accent-color: var(--color-accent);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+  }
+}
+
+.checked {
+  background: #faf6ef;
+  border-color: var(--color-accent);
+}
+
+.etc {
+  margin-top: 6px;
+}
+
+/* 스팸 방지용 숨은 칸 */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.error {
+  margin-top: 24px;
+  font-size: 15px;
+  color: #c0392b;
+  text-align: center;
+}
+
+.submitArea {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.submit {
+  padding: 16px 72px;
+  font-size: 16px;
+  color: #fff;
+  background: var(--color-primary);
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.done {
+  padding: 80px 16px;
+  text-align: center;
+  color: var(--color-text-sub);
+  background: var(--color-bg-gray);
+  border-top: 2px solid var(--color-primary);
+}
+
+.doneTitle {
+  margin-bottom: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
