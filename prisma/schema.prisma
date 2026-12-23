@@ -92,3 +92,22 @@ model SurveyResponse {
   @@index([type, id])
   @@map("survey_responses")
 }
+
+/// 메인 화면 팝업
+model Popup {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(100) // 관리용 이름 (이미지 대체 문구로도 사용)
+  imageKey    String   @map("image_key") @db.VarChar(255) // 저장소 안의 경로 images/…
+  imageWidth  Int      @map("image_width") // 원본 이미지 크기 (비율 계산용)
+  imageHeight Int      @map("image_height")
+  width       Int      @default(400) // 화면에 보일 너비(px)
+  linkUrl     String   @default("") @map("link_url") @db.VarChar(500) // 누르면 이동할 주소
+  newWindow   Boolean  @default(false) @map("new_window")
+  startDate   String   @map("start_date") @db.VarChar(10) // 게시 시작일 "YYYY-MM-DD"
+  endDate     String   @map("end_date") @db.VarChar(10) // 게시 종료일 (이 날까지 보임)
+  active      Boolean  @default(true) // 게시 여부 (기간과 별개로 끄고 켬)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("popups")
+}
