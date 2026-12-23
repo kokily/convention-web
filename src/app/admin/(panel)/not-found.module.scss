@@ -1,0 +1,26 @@
+.box {
+  padding: 60px 24px;
+  text-align: center;
+  background: var(--color-bg);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.desc {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+.link {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 10px 24px;
+  font-size: 14px;
+  color: #fff;
+  background: var(--color-primary);
+}

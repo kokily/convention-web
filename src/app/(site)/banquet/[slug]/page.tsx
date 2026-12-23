@@ -17,7 +17,8 @@ export async function generateMetadata({
 }: PageProps<"/banquet/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const space = getSpace(slug);
-  if (!space) return {};
+
+  if (!space) notFound();
 
   return {
     title: space.title,
