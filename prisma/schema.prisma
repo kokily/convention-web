@@ -139,3 +139,18 @@ model Schedule {
 
   @@map("schedules")
 }
+
+/// 방문 기록 (홈페이지 페이지뷰 1건 = 1줄)
+model PageView {
+  id        Int      @id @default(autoincrement())
+  day       String   @db.VarChar(10) // 한국 날짜 "YYYY-MM-DD"
+  path      String   @db.VarChar(200) // 본 페이지 주소
+  visitor   String   @db.VarChar(16) // 하루 단위 익명 방문자 값 (IP·브라우저를 섞어 만든 값, 원래 IP는 저장 안 함)
+  device    String   @db.VarChar(10) // "mobile" | "pc"
+  source    String   @default("") @db.VarChar(100) // 유입 경로 (naver, daum, google … 또는 사이트 주소), 직접 방문은 ""
+  keyword   String   @default("") @db.VarChar(100) // 검색어 (네이버·다음 등에서 알려준 경우만)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([day])
+  @@map("page_views")
+}

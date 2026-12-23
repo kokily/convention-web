@@ -5,6 +5,7 @@ export type AdminNavItem = {
 
 export const ADMIN_NAV: AdminNavItem[] = [
   { label: "대시보드", href: "/admin" },
+  { label: "방문자 통계", href: "/admin/stats" },
   { label: "웨딩잔여타임", href: "/admin/schedule" },
   { label: "스케줄", href: "/admin/event-schedule" },
   { label: "이벤트", href: "/admin/board/event" },

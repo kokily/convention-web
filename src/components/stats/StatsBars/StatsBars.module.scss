@@ -1,0 +1,100 @@
+@use "../../../styles/mixins" as *;
+
+.wrap {
+  padding: 20px 24px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+
+  @include mobile {
+    padding: 16px;
+  }
+}
+
+.legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+
+  span::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+}
+
+.visitorsDot::before {
+  background: var(--color-accent);
+}
+
+.viewsDot::before {
+  background: #e6dccb;
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 90px 1fr 110px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+
+  @include mobile {
+    grid-template-columns: 80px 1fr 90px;
+    gap: 8px;
+  }
+}
+
+.day {
+  color: var(--color-text);
+}
+
+.sun {
+  color: #d0473a;
+}
+
+.sat {
+  color: #3a6fd0;
+}
+
+.track {
+  position: relative;
+  height: 16px;
+  background: var(--color-bg-gray);
+}
+
+.views,
+.visitors {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+.views {
+  background: #e6dccb;
+}
+
+.visitors {
+  background: var(--color-accent);
+}
+
+.count {
+  text-align: right;
+  color: var(--color-text-sub);
+
+  strong {
+    color: var(--color-primary);
+  }
+}
