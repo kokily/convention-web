@@ -40,9 +40,18 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: SITE.name,
     description: SITE.description,
+    // 카카오톡·SNS로 주소를 보낼 때 보이는 대표 이미지
+    images: [{ url: "/images/main/hero-1.jpg", alt: SITE.name }],
   },
   formatDetection: {
     telephone: false,
+  },
+  // 네이버 서치어드바이저·구글 서치콘솔 소유확인 (값은 .env에, 없으면 태그를 넣지 않음)
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.NAVER_SITE_VERIFICATION
+      ? { "naver-site-verification": process.env.NAVER_SITE_VERIFICATION }
+      : undefined,
   },
 };
 

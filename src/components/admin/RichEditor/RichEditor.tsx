@@ -196,12 +196,6 @@ export default function RichEditor({
       on: active?.link,
       run: toggleLink,
     },
-    {
-      label: "이미지",
-      title: "이미지 넣기",
-      on: false,
-      run: () => inputRef.current?.click(),
-    },
   ];
 
   return (
@@ -218,6 +212,13 @@ export default function RichEditor({
             {b.label}
           </button>
         ))}
+        <button
+          type="button"
+          title="이미지 넣기"
+          onClick={() => inputRef.current?.click()}
+        >
+          이미지
+        </button>
         {uploading && <span className={styles.status}>이미지 올리는 중…</span>}
         {error && <span className={styles.error}>{error}</span>}
       </div>
