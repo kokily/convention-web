@@ -138,3 +138,30 @@
   width: 24px;
   background: #fff;
 }
+
+// '자세히 보기' 버튼 (링크를 넣은 배너만)
+.more {
+  margin-top: 28px;
+  padding: 12px 32px;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s 0.8s,
+    transform 0.8s 0.8s,
+    background 0.3s,
+    color 0.3s;
+
+  &:hover {
+    color: var(--color-primary);
+    background: #fff;
+  }
+}
+
+.active .more {
+  opacity: 1;
+  transform: none;
+}

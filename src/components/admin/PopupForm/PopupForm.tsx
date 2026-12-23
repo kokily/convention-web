@@ -6,7 +6,7 @@ import { savePopup } from "@/app/admin/(panel)/popup/actions";
 import ImageField, {
   type ImageValue,
 } from "@/components/admin/ImageField/ImageField";
-import styles from "./PopupForm.module.scss";
+import styles from "@/styles/admin-form.module.scss";
 
 export type PopupFormValues = {
   title: string;

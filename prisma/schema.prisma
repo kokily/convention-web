@@ -111,3 +111,31 @@ model Popup {
 
   @@map("popups")
 }
+
+/// 메인 배너 (첫 화면 슬라이드)
+model Banner {
+  id          Int      @id @default(autoincrement())
+  imageKey    String   @map("image_key") @db.VarChar(255) // 저장소 안의 경로 images/…
+  imageWidth  Int      @map("image_width")
+  imageHeight Int      @map("image_height")
+  alt         String   @db.VarChar(100) // 이미지 설명 (검색엔진·화면낭독기용)
+  title       String   @default("") @db.VarChar(60) // 큰 문구 (영문 권장)
+  desc        String   @default("") @db.VarChar(120) // 작은 문구
+  linkUrl     String   @default("") @map("link_url") @db.VarChar(500) // '자세히 보기' 버튼 주소
+  sortOrder   Int      @default(0) @map("sort_order") // 작을수록 먼저
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([sortOrder])
+  @@map("banners")
+}
+
+// 스케줄 (날짜별 행사 일정, 링크를 아는 사람만 보는 /schedule)
+model Schedule {
+  date      String   @id @db.VarChar(10)
+  content   String
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("schedules")
+}
