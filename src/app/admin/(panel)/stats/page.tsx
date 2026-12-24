@@ -11,7 +11,7 @@ import RankTable from "@/components/stats/RankTable/RankTable";
 import { pageLabel, SOURCE_LABEL } from "@/config/stats";
 
 export const metadata: Metadata = {
-  title: "방문자 통제",
+  title: "방문자 통계",
 };
 
 export default async function AdminStatsPage({
